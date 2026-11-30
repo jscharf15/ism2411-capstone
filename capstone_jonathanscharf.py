@@ -129,6 +129,8 @@ df["loss"] = (-df["profit"]).clip(lower=0)
 # ── 4. DESCRIPTIVE SUMMARY ────────────────────────────────────
 print("\nDescriptive stats (clean):")
 print(df.describe())
+print("\nTotal profit by region:")
+print(df.groupby("region")["profit"].sum().sort_values(ascending=False))
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # 1. How does the default rate change as credit scores fall, and do lower-score 
