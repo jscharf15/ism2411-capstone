@@ -8,7 +8,8 @@ Business Questions:
   2. Which industries make the bank the most profit per loan, and is that because they default less often?
   3. Do larger loans default more often than smaller ones, and do they account for most of the bank's losses?
 
-AI Disclosure: 
+AI Disclosure: AI tools were used to help with some coding syntax and to draft and polish parts of this presentation and its visuals. 
+               All data cleaning, analysis logic, statistical calculations, charts, and analytical conclusions were verified and authored by me.
 """
 
 import pandas as pd
