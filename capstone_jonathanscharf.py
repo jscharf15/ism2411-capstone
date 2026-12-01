@@ -127,7 +127,7 @@ df["loan_size_band"] = pd.cut(
 # loss: dollars lost on a loan. It is 0 if the loan did not lose money
 df["loss"] = (-df["profit"]).clip(lower=0)
 
-# ── 4. DESCRIPTIVE SUMMARY ────────────────────────────────────
+print(f"── 4. DESCRIPTIVE SUMMARY ────────────────────────────────────")
 print("\nDescriptive stats (clean):")
 print(df.describe())
 print("\nTotal profit by region:")
