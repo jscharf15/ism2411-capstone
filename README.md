@@ -4,7 +4,7 @@
 
 ## YouTube Video Link
 ```
-[![Capstone video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Capstone video](https://img.youtube.com/vi/QoHIjZhAptU/0.jpg)](https://www.youtube.com/watch?v=QoHIjZhAptU)
 ```
 
 ## How to Install Packages
