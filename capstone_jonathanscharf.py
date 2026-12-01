@@ -133,7 +133,7 @@ print(df.describe())
 print("\nTotal profit by region:")
 print(df.groupby("region")["profit"].sum().sort_values(ascending=False))
 
-# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+print(f"── 5. BUSINESS QUESTION 1 ────────────────────────────────────")
 # 1. How does the default rate change as credit scores fall, and do lower-score 
 #    borrowers still earn the bank a profit on average?
 # "Default rate" is the share of loans with loan_status == "Default"
@@ -175,7 +175,7 @@ plt.show()
 # defaulting in the lowest band. The lower bands do not earn the bank a profit
 # on average: Poor loses $2,463.42 per loan and Fair loses $2,958.24.
 
-# ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
+print(f"── 6. BUSINESS QUESTION 2 ────────────────────────────────────")
 # 2. Which industries make the bank the most profit per loan, and is that because they default less often?
 
 # ---- Analysis Code ----
@@ -212,7 +212,7 @@ plt.show()
 # There is a correlation between Default Rate and Average Profit per Loan: the industries with the lowest default rate
 # (Technology, Healthcare, and Personal Services) are also the industries with the highest average profit per loan, with an average of $2,678.19.
 
-# ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
+print(f"── 7. BUSINESS QUESTION 3 ────────────────────────────────────")
 # Do larger loans default more often than smaller ones, and do they account for most of the bank's losses?
 # "Default rate" is the share of loans with loan_status == "Default"
 # "Losses" are the dollars lost on loans with negative profit
