@@ -2,10 +2,8 @@
 
 **Name:** Jonathan Scharf
 
-## YouTube Video Link
-```
+# ISM2411 Capstone — Small-Business Loan Portfolio Analysis
 [![Capstone video](https://img.youtube.com/vi/QoHIjZhAptU/0.jpg)](https://www.youtube.com/watch?v=QoHIjZhAptU)
-```
 
 ## How to Install Packages
 
