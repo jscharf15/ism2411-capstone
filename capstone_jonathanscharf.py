@@ -12,6 +12,7 @@ AI Disclosure: AI tools were used to help with some coding syntax and to draft a
                All data cleaning, analysis logic, statistical calculations, charts, and analytical conclusions were verified and authored by me.
 """
 
+from matplotlib.ticker import FuncFormatter
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -153,19 +154,31 @@ band_df = by_band.reset_index()
 # ---- Chart Code ----
 plt.figure(figsize=(12, 5))
 
-plt.subplot(1, 2, 1)
+ax1 =plt.subplot(1, 2, 1)
 sns.barplot(data=band_df, x="credit_band", y="default_rate")
+ax1.bar_label(ax1.containers[0], fmt="%.1f%%", padding=3)   # number above each bar
+ax1.margins(y=0.12)
 plt.title("Default Rate by Credit Score Band")
 plt.xlabel("Credit score band")
 plt.ylabel("Default rate (% of loans)")
 plt.xticks(rotation=30)
 
-plt.subplot(1, 2, 2)
-sns.barplot(data=band_df, x="credit_band", y="avg_profit")
+ax2 = plt.subplot(1, 2, 2)
+sns.barplot(data=band_df, x="credit_band", y="avg_profit", ax=ax2)
+ax2.bar_label(
+    ax2.containers[0],
+    labels=[f"-${abs(v):,.0f}" if v < 0 else f"${v:,.0f}" for v in band_df["avg_profit"]],
+    padding=3,
+)
+ax2.margins(y=0.15)
+ax2.yaxis.set_major_formatter(
+    FuncFormatter(lambda x, pos: f"-{abs(x):,.0f}" if x < 0 else f"{x:,.0f}")
+)
 plt.title("Average Profit per Loan by Credit Score Band")
 plt.xlabel("Credit score band")
 plt.ylabel("Average profit per loan ($)")
 plt.xticks(rotation=30)
+
 
 plt.tight_layout()
 plt.savefig("charts/q1_credit_default_profit.png", dpi=150, bbox_inches="tight")
@@ -192,14 +205,22 @@ industry_df = by_industry.reset_index()
 # ---- Chart Code ----
 plt.figure(figsize=(12, 5))
 
-plt.subplot(1, 2, 1)
-sns.barplot(data=industry_df, y="industry", x="avg_profit")
+
+ax1 = plt.subplot(1, 2, 1)
+sns.barplot(data=industry_df, y="industry", x="avg_profit", ax=ax1)
+ax1.bar_label(ax1.containers[0], labels=[f"-${abs(v):,.0f}" if v < 0 else f"${v:,.0f}" for v in industry_df["avg_profit"]], padding=3)
+ax1.margins(x=0.2)
 plt.title("Average Profit per Loan by Industry")
 plt.xlabel("Average profit per loan ($)")
 plt.ylabel("Industry")
+ax1.xaxis.set_major_formatter(
+    FuncFormatter(lambda x, pos: f"-{abs(x):,.0f}" if x < 0 else f"{x:,.0f}")
+)
 
-plt.subplot(1, 2, 2)
-sns.barplot(data=industry_df, y="industry", x="default_rate")
+ax2 = plt.subplot(1, 2, 2)
+sns.barplot(data=industry_df, y="industry", x="default_rate", ax=ax2)
+ax2.bar_label(ax2.containers[0], fmt="%.1f%%", padding=3)
+ax2.margins(x=0.12)
 plt.title("Default Rate by Industry")
 plt.xlabel("Default rate (% of loans)")
 plt.ylabel("Industry")
@@ -240,14 +261,19 @@ share_df = size_df.melt(
 
 plt.figure(figsize=(12, 5))
 
-plt.subplot(1, 2, 1)
-sns.barplot(data=size_df, x="loan_size_band", y="default_rate")
+ax1 =plt.subplot(1, 2, 1)
+sns.barplot(data=size_df, x="loan_size_band", y="default_rate", ax=ax1)
+ax1.bar_label(ax1.containers[0], fmt="%.1f%%", padding=3)
+ax1.margins(y=0.12)
 plt.title("Default Rate by Loan Size")
 plt.xlabel("Loan size band")
 plt.ylabel("Default rate (% of loans)")
 
-plt.subplot(1, 2, 2)
-sns.barplot(data=share_df, x="loan_size_band", y="percent", hue="measure")
+ax2 = plt.subplot(1, 2, 2)
+sns.barplot(data=share_df, x="loan_size_band", y="percent", hue="measure", ax=ax2)
+for container in ax2.containers:
+    ax2.bar_label(container, fmt="%.1f%%", padding=2, fontsize=8)
+ax2.margins(y=0.12)
 plt.title("Share of Loans vs. Share of Losses by Loan Size")
 plt.xlabel("Loan size band")
 plt.ylabel("Percent of total (%)")
